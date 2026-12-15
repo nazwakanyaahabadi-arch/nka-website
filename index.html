@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT NAZWA KANYAAH ABADI — Ekspedisi, Transportasi Darat &amp; Logistik Terpadu</title>
+  <meta name="description" content="PT NAZWA KANYAAH ABADI (NKA Ekspedisi) melayani jasa ekspedisi darat, charter armada FTL, dan distribusi korporat rute Jabodetabek, Jawa, Sumatera, hingga Kalimantan dengan GPS 24 jam dan Tracking POD Publik." />
+  <link rel="icon" type="image/png" href="assets/logo-nka.png" />
+  <style>
+    :root {
+      --bg: #071224;
+      --bg-2: #0c1c36;
+      --card: #102342;
+      --card-soft: rgba(16, 35, 66, 0.72);
+      --border: rgba(148, 163, 184, 0.22);
+      --gold: #f5b942;
+      --gold-dark: #d9971e;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --text: #f8fafc;
+      --muted: #b6c6dd;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #122b52 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 18, 36, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand img {
+      height: 44px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45));
+    }
+    .brand-name { font-weight: 800; font-size: 15px; letter-spacing: 0.4px; color: #fff; line-height: 1.2; }
+    .brand-sub { font-size: 11px; font-weight: 700; color: var(--cyan); letter-spacing: 0.8px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; color: #dbe7f7; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #091529; }
+    .btn-cyan { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.48); color: #e0f2fe; }
+    .btn-cyan:hover { background: rgba(56, 189, 248, 0.24); }
+    .btn-green { background: #16a34a; color: #ffffff; }
+    .btn-outline { background: rgba(255, 255, 255, 0.04); border-color: var(--border); color: #f1f5f9; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* Hero */
+    .hero { padding: 52px 0 44px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.12);
+      border: 1px solid rgba(245, 185, 66, 0.36);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.14;
+      margin: 0 0 16px;
+      font-weight: 800;
+    }
+    .hero h1 span { color: var(--cyan); }
+    .hero p { color: var(--muted); font-size: 16px; margin: 0 0 24px; max-width: 600px; }
+    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(16, 35, 66, 0.92), rgba(9, 22, 43, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      padding: 26px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .hero-logo-wrap {
+      text-align: center;
+      padding: 12px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .hero-logo-wrap img {
+      height: 148px;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+      margin: 0 auto 12px;
+      display: block;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));
+    }
+    .gps-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+    .why-title { color: var(--gold); font-size: 16px; font-weight: 800; margin: 0 0 10px; }
+    .why-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 13.5px; color: #dce7f7; }
+    .why-list li::before { content: "✓ "; color: var(--cyan); font-weight: 800; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .sec-kicker { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 6px; }
+    .sec-title { font-size: clamp(22px, 3vw, 32px); font-weight: 800; margin: 0 0 10px; }
+    .sec-desc { color: var(--muted); font-size: 15px; margin: 0 0 26px; max-width: 720px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+
+    .card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: #fff; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Fleet Photos */
+    .fleet-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .fleet-card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+    }
+    .fleet-cap {
+      padding: 12px 14px;
+      border-top: 2px solid var(--gold);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .fleet-sub { font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+
+    /* Banner CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, #102a52, #0c1d38);
+      border: 1px solid rgba(245, 185, 66, 0.4);
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card-soft); font-size: 14px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #0b1b36; color: var(--gold); font-weight: 700; }
+
+    /* Route card */
+    .route-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .route-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* FAQ */
+    details.faq-item {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      color: #fff;
+    }
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Form & Map */
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #dbe7f7; margin-bottom: 5px; }
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #071224;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .map-frame {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 40px;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/logo-nka.png" onerror="this.onerror=null;this.src='https://www.nazwakanyaahabadi.com/assets/logo-nka.png'" alt="Logo PT NAZWA KANYAAH ABADI" />
+        <div>
+          <div class="brand-name">PT NAZWA KANYAAH ABADI</div>
+          <div class="brand-sub">EKSPEDISI &amp; LOGISTIK TERPADU</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#armada">Armada</a>
+        <a href="#rute">Rute</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://app.nazwakanyaahabadi.com/track" target="_blank" rel="noopener" class="btn btn-gold btn-sm">📍 Lacak Resi &amp; PDF SUMBA</a>
+        <a href="https://app.nazwakanyaahabadi.com" target="_blank" rel="noopener" class="btn btn-cyan btn-sm">Login Aplikasi ERP</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px"><div class="pill" style="margin-bottom:0">🚚 MITRA LOGISTIK &amp; TRANSPORTASI DARAT RESMI</div><div class="pill" style="margin-bottom:0;background:rgba(16,185,129,0.16);border-color:rgba(52,211,153,0.55);color:#6ee7b7">🏛️ RESMI e-Manifest SUMBA KEMENHUB RI</div></div>
+          <h1>Pengiriman Cepat, Aman &amp; <span>Terkontrol Digital</span></h1>
+          <p><strong>PT NAZWA KANYAAH ABADI</strong> menghadirkan layanan ekspedisi darat dan charter armada (FTL) tahun muda 2025/2026 yang <strong>terdaftar resmi e-Manifest SUMBA Kemenhub RI</strong>, dilengkapi pemantauan GPS 24 jam serta portal <strong>Lacak Resi, Foto POD &amp; Unduh PDF SUMBA</strong> secara real-time untuk wilayah Jabodetabek, Pulau Jawa, Sumatera, hingga Kalimantan.</p>
+          <div class="hero-cta">
+            <a href="#kontak" class="btn btn-gold">Minta Penawaran Harga</a>
+            <a href="https://wa.me/6287721966662?text=Halo%20PT%20Nazwa%20Kanyaah%20Abadi%2C%20saya%20ingin%20tanya%20tarif%20pengiriman." target="_blank" rel="noopener" class="btn btn-green">💬 Chat WhatsApp</a>
+            <a href="https://app.nazwakanyaahabadi.com/track" target="_blank" rel="noopener" class="btn btn-cyan">📍 Lacak Resi &amp; PDF SUMBA</a>
+            <a href="Company_Profile_PT_Nazwa_Kanyaah_Abadi_PUBLIK_Website_2026.pdf" target="_blank" rel="noopener" class="btn btn-outline">📄 Company Profile (PDF)</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-logo-wrap">
+            <img src="assets/logo-nka.png" onerror="this.onerror=null;this.src='https://www.nazwakanyaahabadi.com/assets/logo-nka.png'" alt="Logo Cutting PT NAZWA KANYAAH ABADI" />
+            <div class="gps-chip">🛰️ Keamanan Real-Time &bull; Unit Terpantau GPS 24 Jam</div>
+            <div style="margin-top:8px;padding:7px 12px;border-radius:10px;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.45);color:#6ee7b7;font-size:12px;font-weight:700;text-align:center">✅ Terdaftar Resmi e-Manifest SUMBA Kemenhub RI &bull; PDF Manifest Tersedia di Lacak Resi</div>
+          </div>
+          <div class="why-title">Mengapa Memilih NKA?</div>
+          <ul class="why-list">
+            <li>Armada inti 2025/2026 &amp; jaringan mitra multi-unit (CDD, CDD Long, Fuso, Wingbox).</li>
+            <li>Dokumen resmi aktif (STNK, KIR, <strong>e-Manifest SUMBA Kemenhub</strong>) &amp; legalitas PT Persekutuan Modal lengkap.</li>
+            <li>Monitoring GPS 24 jam, SLA ketepatan waktu, foto POD, dan <strong>unduh PDF resmi SUMBA</strong> real-time.</li>
+            <li>Tarif kompetitif, transparan, dan siap mendukung kontrak vendor korporasi &amp; 3PL.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <div class="container">
+        <div class="sec-kicker">Tentang Perusahaan</div>
+        <h2 class="sec-title">Standar Profesional untuk Setiap Pengiriman</h2>
+        <p class="sec-desc">Berbasis di Kabupaten Tangerang, Banten, PT NAZWA KANYAAH ABADI berkomitmen menjaga ketepatan waktu, keamanan muatan, dan kejelasan administrasi bagi pabrik, distributor, manufaktur, maupun mitra 3PL.</p>
+        <div class="grid-4">
+          <div class="card">
+            <h3>🛰️ Terpantau GPS 24 Jam</h3>
+            <p>Posisi dan pergerakan setiap unit terpantau aktif 24 jam untuk memastikan keamanan dan ketepatan jadwal bongkar muat.</p>
+          </div>
+          <div class="card">
+            <h3>✅ Legalitas &amp; Surat Lengkap</h3>
+            <p>Berbadan hukum PT resmi (KBLI 49431, OSS &amp; SPPL aktif) dengan seluruh unit ber-STNK dan KIR aktif.</p>
+          </div>
+          <div class="card">
+            <h3>📍 Tracking &amp; POD Publik</h3>
+            <p>Customer dapat mengecek status perjalanan dan galeri foto Surat Jalan (POD) secara mandiri tanpa perlu login.</p>
+          </div>
+          <div class="card">
+            <h3>👨‍✈️ Driver Berpengalaman</h3>
+            <p>Pengemudi resmi ber-SIM aktif yang menguasai rute kawasan industri Jabodetabek, Pulau Jawa, hingga lintas Sumatera.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="armada">
+      <div class="container">
+        <div class="sec-kicker">Armada &amp; Kapasitas</div>
+        <h2 class="sec-title">Galeri Armada Nyata &amp; Pilihan Multi-Unit</h2>
+        <p class="sec-desc">Didukung armada inti milik sendiri tahun 2025/2026 dan jaringan mitra terverifikasi untuk memenuhi kebutuhan harian maupun lonjakan <em>peak season</em>.</p>
+
+        <div class="grid-4">
+          <div class="fleet-card">
+            <img src="assets/armada-1.jpg" onerror="this.onerror=null;this.src='https://www.nazwakanyaahabadi.com/assets/armada-1.jpg'" alt="CDD Long Box 5,7m Unit 2026" loading="lazy" />
+            <div class="fleet-cap">CDD Long Box 5,7m (2026)<div class="fleet-sub">Isuzu ELF NMR81U &bull; KIR &amp; STNK Aktif</div></div>
+          </div>
+          <div class="fleet-card">
+            <img src="assets/armada-2.jpg" onerror="this.onerror=null;this.src='https://www.nazwakanyaahabadi.com/assets/armada-2.jpg'" alt="CDD Long Box Navy Isuzu ELF" loading="lazy" />
+            <div class="fleet-cap">CDD Long Box Navy<div class="fleet-sub">Siap Distribusi Jawa &amp; Sumatera</div></div>
+          </div>
+          <div class="fleet-card">
+            <img src="assets/armada-3.jpg" onerror="this.onerror=null;this.src='https://www.nazwakanyaahabadi.com/assets/armada-3.jpg'" alt="Armada Lintas Sumatera GPS 24 Jam" loading="lazy" />
+            <div class="fleet-cap">Armada Lintas Sumatera<div class="fleet-sub">Terpantau GPS 24 Jam &amp; SLA</div></div>
+          </div>
+          <div class="fleet-card">
+            <img src="assets/armada-4.jpg" onerror="this.onerror=null;this.src='https://www.nazwakanyaahabadi.com/assets/armada-4.jpg'" alt="Armada Siap Muat Harian" loading="lazy" />
+            <div class="fleet-cap">Siap Muat Kawasan Industri<div class="fleet-sub">Jabodetabek, Cikande, Cikupa, Cikarang</div></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kategori Armada</th>
+                <th>Dimensi Boks (P &times; L &times; T)</th>
+                <th>Kapasitas / Volume</th>
+                <th>Ketersediaan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CDD Long Box (Isuzu ELF NMR81U 2025/2026)</strong></td>
+                <td>5,5&ndash;5,7 m &times; 1,85&ndash;1,90 m &times; 2,20&ndash;2,30 m (Resmi KIR)</td>
+                <td>JBB 8.250 kg (~22,4&ndash;24,9 CBM)</td>
+                <td>Armada Inti &amp; Mitra (Standby Harian)</td>
+              </tr>
+              <tr>
+                <td><strong>CDD Box Standar (6 Roda)</strong></td>
+                <td>~4,2 m &times; 2,0 m &times; 2,0 m</td>
+                <td>4&ndash;5 Ton (~16 CBM)</td>
+                <td>Siap Order / Kontrak</td>
+              </tr>
+              <tr>
+                <td><strong>Fuso Box / Bak</strong></td>
+                <td>~6,5 m &times; 2,3 m &times; 2,3 m</td>
+                <td>8&ndash;10 Ton (~34 CBM)</td>
+                <td>Jaringan Armada Mitra</td>
+              </tr>
+              <tr>
+                <td><strong>Wingbox / Tronton</strong></td>
+                <td>~9,0 m &times; 2,4 m &times; 2,4 m</td>
+                <td>15&ndash;18 Ton (~50 CBM)</td>
+                <td>Jaringan Armada Mitra (Kontrak Pabrik)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h3 style="margin:0 0 6px;font-size:20px;color:#fff">Butuh Company Profile Resmi untuk Pengajuan Vendor / Procurement?</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px">Unduh dokumen Company Profile resmi PT NAZWA KANYAAH ABADI (Versi Publik) atau cek status kiriman Anda secara real-time.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="Company_Profile_PT_Nazwa_Kanyaah_Abadi_PUBLIK_Website_2026.pdf" target="_blank" rel="noopener" class="btn btn-gold">📄 Download Company Profile (PDF)</a>
+            <a href="https://app.nazwakanyaahabadi.com/track" target="_blank" rel="noopener" class="btn btn-cyan">📍 Cek Resi / Tracking</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="layanan">
+      <div class="container">
+        <div class="sec-kicker">Layanan Kami</div>
+        <h2 class="sec-title">Solusi Ekspedisi &amp; Distribusi Fleksibel</h2>
+        <p class="sec-desc">Pilih skema pengiriman yang paling sesuai dengan kebutuhan distribusi pabrik, gudang, maupun proyek perusahaan Anda.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>🚛 Charter Armada / Full Truck Load (FTL)</h3>
+            <p>Pengiriman satu armada penuh khusus muatan Anda — langsung berangkat dari titik muat ke tujuan bongkar tanpa transit campur barang lain.</p>
+          </div>
+          <div class="card">
+            <h3>🏭 Kontrak Distribusi Korporat &amp; 3PL</h3>
+            <p>Kerja sama pengangkutan rutin harian, mingguan, atau bulanan untuk pabrik, distributor, dan perusahaan logistik dengan dukungan armada cadangan.</p>
+          </div>
+          <div class="card">
+            <h3>🗺️ Pengiriman Antar Kota &amp; Antar Pulau</h3>
+            <p>Melayani rute Jabodetabek, Banten, Jawa Barat, Jawa Tengah, Jawa Timur, Lampung, lintas Sumatera, hingga Kalimantan dengan koordinasi penuh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rute">
+      <div class="container">
+        <div class="sec-kicker">Jangkauan Pengiriman</div>
+        <h2 class="sec-title">Daftar Rute Unggulan Kami</h2>
+        <p class="sec-desc">Melayani pengiriman langsung (<em>door-to-door</em>) dari kawasan industri Jabodetabek &amp; Banten ke seluruh Pulau Jawa, lintas Sumatera, hingga Kalimantan.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="route-badge">FTL &amp; Kontrak Harian</div>
+            <h3>Jabodetabek &amp; Banten</h3>
+            <p>Tangerang, Cisoka, Balaraja, Cikupa, Cikande, Serang, Cilegon, Jakarta, Bekasi, Cikarang, Karawang, dan Bogor.</p>
+            <a class="route-link" href="https://wa.me/6287721966662?text=Halo%20NKA%2C%20mohon%20info%20tarif%20rute%20Jabodetabek%20%26%20Banten." target="_blank" rel="noopener">Tanya Tarif Rute Ini &rarr;</a>
+          </div>
+          <div class="card">
+            <div class="route-badge">Charter FTL / Rutin</div>
+            <h3>Jawa Barat</h3>
+            <p>Bandung, Cimahi, Purwakarta, Subang, Cirebon, Indramayu, Tasikmalaya, Garut, dan Sukabumi.</p>
+            <a class="route-link" href="https://wa.me/6287721966662?text=Halo%20NKA%2C%20mohon%20info%20tarif%20rute%20Jawa%20Barat." target="_blank" rel="noopener">Tanya Tarif Rute Ini &rarr;</a>
+          </div>
+          <div class="card">
+            <div class="route-badge">Charter FTL / Rutin</div>
+            <h3>Jawa Tengah &amp; DIY</h3>
+            <p>Semarang, Tegal, Pekalongan, Kendal, Solo, Yogyakarta, Magelang, Purwokerto, dan Cilacap.</p>
+            <a class="route-link" href="https://wa.me/6287721966662?text=Halo%20NKA%2C%20mohon%20info%20tarif%20rute%20Jawa%20Tengah%20%26%20DIY." target="_blank" rel="noopener">Tanya Tarif Rute Ini &rarr;</a>
+          </div>
+          <div class="card">
+            <div class="route-badge">Charter &amp; Vendor</div>
+            <h3>Jawa Timur</h3>
+            <p>Surabaya, Sidoarjo, Gresik, Pasuruan, Mojokerto, Malang, Kediri, Jember, hingga Banyuwangi.</p>
+            <a class="route-link" href="https://wa.me/6287721966662?text=Halo%20NKA%2C%20mohon%20info%20tarif%20rute%20Jawa%20Timur." target="_blank" rel="noopener">Tanya Tarif Rute Ini &rarr;</a>
+          </div>
+          <div class="card">
+            <div class="route-badge">Antar Pulau / FTL</div>
+            <h3>Sumatera Selatan &amp; Lampung</h3>
+            <p>Bandar Lampung, Metro, Palembang, Prabumulih, Lubuklinggau, Bengkulu, hingga Jambi.</p>
+            <a class="route-link" href="https://wa.me/6287721966662?text=Halo%20NKA%2C%20mohon%20info%20tarif%20rute%20Lampung%20%26%20Sumatera%20Selatan." target="_blank" rel="noopener">Tanya Tarif Rute Ini &rarr;</a>
+          </div>
+          <div class="card">
+            <div class="route-badge">Antar Pulau / FTL</div>
+            <h3>Sumatera Tengah, Utara &amp; Kalimantan</h3>
+            <p>Padang, Bukittinggi, Pekanbaru, Dumai, Medan, serta pengiriman khusus Kalimantan sesuai permintaan.</p>
+            <a class="route-link" href="https://wa.me/6287721966662?text=Halo%20NKA%2C%20mohon%20info%20tarif%20rute%20Sumatera%20Utara%20%2F%20Kalimantan." target="_blank" rel="noopener">Tanya Tarif Rute Ini &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="sec-kicker">Tanya Jawab (FAQ)</div>
+        <h2 class="sec-title">Pertanyaan yang Sering Diajukan</h2>
+        <details class="faq-item" open>
+          <summary>Bagaimana cara melacak status kiriman dan foto Surat Jalan (POD)?</summary>
+          <p>Klik tombol <strong>Cek Resi / Tracking</strong> di bagian atas halaman ini, lalu masukkan Nomor Resi atau Kode Tugas kiriman Anda. Progres keberangkatan, waktu tiba, dan foto Surat Jalan (POD) langsung tampil tanpa perlu login.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Jenis armada apa saja yang tersedia untuk pengiriman?</summary>
+          <p>Kami menyediakan armada inti tahun 2025/2026 Isuzu ELF NMR81U (CDD Long Box 5,5&ndash;5,7m) serta jaringan armada mitra CDD Standar, Fuso, dan Wingbox sesuai volume muatan Anda.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Apakah melayani pengiriman sekali jalan (Charter) dan kontrak rutin perusahaan?</summary>
+          <p>Ya. Kami melayani charter sekali jalan (FTL), vendor cadangan (<em>backup</em>), maupun kontrak distribusi rutin harian, mingguan, dan bulanan untuk pabrik, distributor, serta mitra 3PL.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Bagaimana cara mendapatkan dokumen legalitas lengkap untuk registrasi vendor?</summary>
+          <p>Anda dapat mengunduh Company Profile versi publik langsung di website ini, atau hubungi email <strong>marketing@nazwakanyaahabadi.com</strong> / WhatsApp <strong>0877-2196-6662</strong> untuk menerima paket lengkap legalitas PT (Akta, SK AHU, NIB, NPWP, SPPL, dan STNK/KIR armada).</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="container">
+        <div class="sec-kicker">Hubungi Kami</div>
+        <h2 class="sec-title">Minta Penawaran Tarif &amp; Lokasi Kantor</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Formulir Permintaan Tarif via WhatsApp</h3>
+            <p style="margin-bottom:14px">Isi detail rute dan jenis muatan Anda — pesan akan langsung terhubung ke tim operasional kami.</p>
+            <div class="form-group">
+              <label for="qNama">Nama / Perusahaan</label>
+              <input id="qNama" class="form-control" placeholder="Contoh: Budi — PT Maju Industri" />
+            </div>
+            <div class="form-group">
+              <label for="qRute">Rute Pengiriman (Asal &rarr; Tujuan)</label>
+              <input id="qRute" class="form-control" placeholder="Contoh: Cikande &rarr; Surabaya / Palembang" />
+            </div>
+            <div class="form-group">
+              <label for="qUnit">Jenis Muatan &amp; Kebutuhan Armada</label>
+              <input id="qUnit" class="form-control" placeholder="Contoh: CDD Long Box / Fuso, muatan kemasan" />
+            </div>
+            <div class="form-group">
+              <label for="qNote">Catatan Tambahan (Opsional)</label>
+              <textarea id="qNote" class="form-control" rows="3" placeholder="Jadwal muat atau permintaan khusus..."></textarea>
+            </div>
+            <button type="button" class="btn btn-green" style="width:100%" onclick="sendWaQuote()">💬 Kirim Permintaan via WhatsApp</button>
+          </div>
+
+          <div class="card">
+            <h3>Kantor Operasional &amp; Kontak Resmi</h3>
+            <p style="margin-bottom:10px">
+              <strong>PT NAZWA KANYAAH ABADI</strong><br />
+              Puri Harmoni Cisoka 2, Blok C1 No. 12 RT 003 RW 012,<br />
+              Kel. Cempaka, Kec. Cisoka, Kab. Tangerang, Banten 15730
+            </p>
+            <p style="margin-bottom:10px">
+              <strong>Hotline &amp; WhatsApp:</strong> <a href="https://wa.me/6287721966662" style="color:var(--gold);font-weight:700">0877-2196-6662</a><br />
+              <strong>Penawaran &amp; Vendor:</strong> marketing@nazwakanyaahabadi.com<br />
+              <strong>Operasional:</strong> ops@nazwakanyaahabadi.com<br />
+              <strong>Finance &amp; Invoice:</strong> finance@nazwakanyaahabadi.com<br />
+              <strong>Layanan Pelanggan:</strong> cs@nazwakanyaahabadi.com &bull; info@nazwakanyaahabadi.com
+            </p>
+            <iframe
+              class="map-frame"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=PT+NAZWA+KANYAAH+ABADI+Puri+Harmoni+Cisoka+2&amp;z=17&amp;output=embed"
+              title="Lokasi Kantor PT NAZWA KANYAAH ABADI">
+            </iframe>
+            <div style="margin-top:10px">
+              <a href="https://www.google.com/maps/place/?q=place_id:ChIJq7IF4sYFQi4RcycC1pIzW7I" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📍 Buka Titik Lokasi di Google Maps &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>PT NAZWA KANYAAH ABADI</strong>. Seluruh hak cipta dilindungi. Cisoka, Kabupaten Tangerang &mdash; Banten 15730.</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="https://app.nazwakanyaahabadi.com/track" target="_blank" rel="noopener" style="color:var(--gold)">Cek Resi / Tracking</a>
+        <a href="Company_Profile_PT_Nazwa_Kanyaah_Abadi_PUBLIK_Website_2026.pdf" target="_blank" rel="noopener" style="color:var(--cyan)">Company Profile (PDF)</a>
+        <a href="https://app.nazwakanyaahabadi.com" target="_blank" rel="noopener">Portal ERP</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function sendWaQuote() {
+      var nama = document.getElementById('qNama').value.trim() || '-';
+      var rute = document.getElementById('qRute').value.trim() || '-';
+      var unit = document.getElementById('qUnit').value.trim() || '-';
+      var note = document.getElementById('qNote').value.trim();
+      var msg =
+        'Halo Tim Marketing PT Nazwa Kanyaah Abadi,\n' +
+        'Saya ingin meminta penawaran tarif pengiriman:\n\n' +
+        '• Nama / Perusahaan: ' + nama + '\n' +
+        '• Rute: ' + rute + '\n' +
+        '• Muatan & Armada: ' + unit +
+        (note ? ('\n• Catatan: ' + note) : '');
+      window.open('https://wa.me/6287721966662?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    }
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a64f0d82186a423aa98987e5ca118dfa","r":1,"spa":2}' crossorigin="anonymous"></script>
+<!-- NKA_AVATAR_AI_START -->
+<style>
+  #nkaAiFab{position:fixed;right:20px;bottom:20px;z-index:9990;display:flex;align-items:center;gap:11px;padding:8px 16px 8px 8px;border-radius:999px;background:linear-gradient(135deg,#0c1e3e,#142d5a);border:1.5px solid rgba(200,170,128,.8);color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.48);cursor:pointer;font-family:'Plus Jakarta Sans',Arial,sans-serif;transition:transform .2s,box-shadow .2s}
+  #nkaAiFab:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(14,165,233,.35)}
+  .nka-ai-orb{width:42px;height:42px;border-radius:50%;background:#0f2a57;border:2px solid #c8aa80;position:relative;flex-shrink:0;overflow:visible}
+  .nka-ai-orb img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+  .nka-ai-dot{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #0c1e3e}
+  #nkaAiModalBg{position:fixed;inset:0;z-index:9995;background:rgba(4,9,20,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+  #nkaAiModalBg.open{display:flex}
+  .nka-ai-card{width:100%;max-width:790px;max-height:92vh;overflow-y:auto;background:#081224;border:1px solid rgba(200,170,128,.45);border-radius:18px;color:#f8fafc;box-shadow:0 24px 70px rgba(0,0,0,.75)}
+  .nka-ai-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:linear-gradient(135deg,#0d1f3f,#091428);border-bottom:1px solid rgba(200,170,128,.28)}
+  .nka-ai-wave{display:flex;align-items:center;gap:3px;height:16px}
+  .nka-ai-wave span{width:3px;height:5px;background:#38bdf8;border-radius:99px;transition:height .15s}
+  .nka-ai-wave.speaking span{animation:nkaWave .65s infinite ease-in-out alternate}
+  .nka-ai-wave.speaking span:nth-child(2){animation-delay:.12s;background:#c8aa80}
+  .nka-ai-wave.speaking span:nth-child(3){animation-delay:.24s}
+  .nka-ai-wave.speaking span:nth-child(4){animation-delay:.36s;background:#c8aa80}
+  .nka-ai-wave.speaking span:nth-child(5){animation-delay:.48s}
+  @keyframes nkaWave{from{height:4px}to{height:16px}}
+  .nka-ai-tabs{display:flex;gap:8px;padding:11px 18px 0 18px;flex-wrap:wrap}
+  .nka-ai-tab{padding:7px 14px;border-radius:9px;border:1px solid rgba(148,163,184,.25);background:#0f1d36;color:#cbd5e1;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .15s}
+  .nka-ai-tab:hover{border-color:rgba(200,170,128,.55);color:#fff}
+  .nka-ai-tab.active{background:linear-gradient(135deg,#0ea5e9,#0284c7);border-color:#38bdf8;color:#fff}
+  .nka-ai-body{padding:12px 18px 16px 18px}
+  .nka-ai-bubble{background:rgba(14,165,233,.11);border:1px solid rgba(56,189,248,.32);border-radius:11px;padding:10px 14px;font-size:12.8px;line-height:1.5;color:#e0f2fe;margin-bottom:11px}
+  .nka-ai-qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .nka-ai-qbtn{text-align:left;padding:11px 13px;border-radius:10px;border:1px solid rgba(200,170,128,.32);background:#0f1c33;color:#f8fafc;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .15s;line-height:1.35}
+  .nka-ai-qbtn:hover{background:#16294a;border-color:#c8aa80;transform:translateY(-1px)}
+  .nka-ai-inp{width:100%;padding:8px 11px;border-radius:9px;border:1px solid rgba(148,163,184,.3);background:#0d1a30;color:#fff;font-size:12.6px;box-sizing:border-box}
+  .nka-ai-inp[readonly]{background:#0a1527;color:#fbbf24;font-weight:700;border-color:rgba(200,170,128,.38)}
+  .nka-ai-lbl{display:block;font-size:11px;color:#94a3b8;font-weight:700;margin-bottom:4px;letter-spacing:.02em}
+  .nka-ai-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+  .nka-tarif-box{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center;background:#0d1a30;border:1px solid rgba(200,170,128,.35);border-radius:12px;padding:13px 14px}
+  .nka-tarif-harga{font-size:clamp(17px,2.1vw,21px);font-weight:900;color:#fbbf24;margin:4px 0 6px 0;white-space:nowrap;letter-spacing:-.01em}
+  .nka-tarif-acts{margin-top:11px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .nka-fleet-card{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(200,170,128,.35);background:#060e1d}
+  .nka-fleet-card img{width:100%;height:122px;object-fit:cover;object-position:center 55%;display:block}
+  .nka-fleet-badge{position:absolute;top:7px;left:7px;background:rgba(8,18,36,.85);border:1px solid rgba(200,170,128,.6);color:#f3dfc1;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:999px;letter-spacing:.03em}
+  .nka-fleet-specs{display:flex;justify-content:space-between;gap:4px;padding:7px 9px;background:#091428;border-top:1px solid rgba(200,170,128,.2);font-size:10px;color:#cbd5e1;font-weight:700}
+  @media (max-width:640px){
+    .nka-ai-qgrid,.nka-ai-grid2,.nka-tarif-box{grid-template-columns:1fr}
+    .nka-tarif-harga{white-space:normal;font-size:19px}
+  }
+</style>
+
+<button type="button" id="nkaAiFab" onclick="nkaAiOpen()" aria-label="Buka Resepsionis Virtual Bersuara NKA">
+  <div class="nka-ai-orb"><img src="assets/nadia-avatar.jpg" alt="Nadia CS Virtual NKA" /><span class="nka-ai-dot"></span></div>
+  <div style="text-align:left">
+    <div style="font-size:12.5px;font-weight:800;line-height:1.15">Nadia • CS Suara 24 Jam</div>
+    <div style="font-size:10.5px;color:#c8aa80;font-weight:700">Cek Tarif &amp; Penawaran Resmi</div>
+  </div>
+</button>
+
+<div id="nkaAiModalBg" onclick="if(event.target===this)nkaAiClose()">
+  <div class="nka-ai-card">
+    <div class="nka-ai-head">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="nka-ai-orb" style="width:46px;height:46px"><img src="assets/nadia-avatar.jpg" alt="Nadia Resepsionis Virtual NKA" /><span class="nka-ai-dot"></span></div>
+        <div>
+          <div style="font-weight:800;font-size:15px">Nadia — Resepsionis Virtual <span style="color:#c8aa80">NKA Ekspedisi</span></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
+            <span style="font-size:11px;color:#34d399;font-weight:700">● Online 24 Jam • Resmi e-Manifest SUMBA</span>
+            <div id="nkaAiWave" class="nka-ai-wave"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button type="button" id="nkaAiMuteBtn" onclick="nkaAiToggleVoice()" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(56,189,248,.4);background:rgba(14,165,233,.15);color:#38bdf8;font-size:11.5px;font-weight:700;cursor:pointer">🔊 Suara ON</button>
+        <button type="button" onclick="nkaAiClose()" style="padding:6px 11px;border-radius:8px;border:1px solid rgba(239,68,68,.45);background:rgba(239,68,68,.15);color:#fca5a5;font-size:12px;font-weight:800;cursor:pointer">✕</button>
+      </div>
+    </div>
+
+    <div class="nka-ai-tabs">
+      <button type="button" class="nka-ai-tab active" id="nkaTabBtn1" onclick="nkaAiTab(1)">1. Tanya &amp; Suara</button>
+      <button type="button" class="nka-ai-tab" id="nkaTabBtn2" onclick="nkaAiTab(2)">2. Cek Tarif &amp; Armada</button>
+      <button type="button" class="nka-ai-tab" id="nkaTabBtn3" onclick="nkaAiTab(3)">3. Cetak Surat Penawaran</button>
+    </div>
+
+    <div class="nka-ai-body">
+      <div id="nkaAiSpeechBox" class="nka-ai-bubble">
+        Halo! Saya <strong>Nadia</strong>, asisten virtual <strong>PT Nazwa Kanyaah Abadi (NKA Ekspedisi)</strong>. Silakan pilih pertanyaan, cek estimasi tarif CDD Long Box ke seluruh Sumatera &amp; Jawa, atau langsung cetak Surat Penawaran Resmi ber-Kop PT.
+      </div>
+
+      <!-- TAB 1: FAQ BERSUARA -->
+      <div id="nkaAiPane1">
+        <div class="nka-ai-qgrid">
+          <button type="button" class="nka-ai-qbtn" onclick="nkaAiFaq('armada')">🚛 Spesifikasi CDD Long Box &amp; Kapasitas Aman</button>
+          <button type="button" class="nka-ai-qbtn" onclick="nkaAiFaq('sumba')">✅ Legalitas e-Manifest SUMBA Kemenhub RI</button>
+          <button type="button" class="nka-ai-qbtn" onclick="nkaAiFaq('rute')">🗺️ Rute Utama Sumatera, Jawa &amp; Bali</button>
+          <button type="button" class="nka-ai-qbtn" onclick="nkaAiFaq('track')">📍 Cara Lacak Resi &amp; Bukti POD Online</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: CEK TARIF & ARMADA -->
+      <div id="nkaAiPane2" style="display:none">
+        <div class="nka-ai-grid2">
+          <div>
+            <label class="nka-ai-lbl">Kota Asal Muat</label>
+            <select id="nkaCalcAsal" class="nka-ai-inp" onchange="nkaAiSyncRoute('calc')"></select>
+          </div>
+          <div>
+            <label class="nka-ai-lbl">Kota Tujuan Bongkar (Semua Rute NKA)</label>
+            <select id="nkaCalcTujuan" class="nka-ai-inp" onchange="nkaAiSyncRoute('calc')"></select>
+          </div>
+        </div>
+        <div class="nka-tarif-box">
+          <div>
+            <div style="font-size:10.5px;color:#94a3b8;font-weight:700;letter-spacing:.03em">ESTIMASI TARIF FTL (1 TRUK CDD LONG BOX)</div>
+            <div id="nkaCalcHarga" class="nka-tarif-harga">Rp 5.200.000 – Rp 5.800.000</div>
+            <div id="nkaCalcDetail" style="font-size:11.5px;color:#cbd5e1;line-height:1.45">Estimasi waktu tempuh 1–2 Hari • FTL 1 Truk CDD Long Box (±22–24 CBM / Maks. 4–5 Ton sesuai JBB KIR) • Resmi e-Manifest SUMBA &amp; GPS.</div>
+            <div class="nka-tarif-acts">
+              <button type="button" onclick="nkaAiTab(3)" style="padding:8px 13px;border-radius:8px;border:none;background:linear-gradient(135deg,#c8aa80,#b59261);color:#081224;font-size:12px;font-weight:800;cursor:pointer">📄 Cetak Penawaran</button>
+              <button type="button" onclick="nkaAiCalcTarif(true)" style="padding:8px 12px;border-radius:8px;border:1px solid rgba(56,189,248,.45);background:rgba(14,165,233,.08);color:#38bdf8;font-size:12px;font-weight:700;cursor:pointer">🔊 Bacakan Tarif</button>
+            </div>
+          </div>
+          <div class="nka-fleet-card">
+            <span class="nka-fleet-badge">ISUZU ELF NMR81U • MILIK SENDIRI</span>
+            <img src="assets/armada-2.jpg" alt="Armada CDD Long Box PT Nazwa Kanyaah Abadi" />
+            <div class="nka-fleet-specs">
+              <span>5,5–5,7m × 1,9m × 2,1m</span>
+              <span style="color:#fbbf24">±22–24 CBM • Maks 4–5T</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: AUTO-CETAK SURAT PENAWARAN RESMI -->
+      <div id="nkaAiPane3" style="display:none">
+        <div class="nka-ai-grid2">
+          <div>
+            <label class="nka-ai-lbl">Nama / Perusahaan (PT / CV)</label>
+            <input id="nkaOfferPt" class="nka-ai-inp" placeholder="Contoh: PT Maju Jaya Sejahtera" />
+          </div>
+          <div>
+            <label class="nka-ai-lbl">Nomor WhatsApp Anda</label>
+            <input id="nkaOfferWa" class="nka-ai-inp" placeholder="08xxxxxxxxxx" />
+          </div>
+        </div>
+        <div class="nka-ai-grid2">
+          <div>
+            <label class="nka-ai-lbl">Kota Asal Muat (Ubah = Tarif Otomatis Update)</label>
+            <select id="nkaOfferAsal" class="nka-ai-inp" onchange="nkaAiSyncRoute('offer')"></select>
+          </div>
+          <div>
+            <label class="nka-ai-lbl">Kota Tujuan Bongkar (Ubah = Tarif Otomatis Update)</label>
+            <select id="nkaOfferTujuan" class="nka-ai-inp" onchange="nkaAiSyncRoute('offer')"></select>
+          </div>
+        </div>
+        <div style="margin-bottom:10px">
+          <label class="nka-ai-lbl">Estimasi Tarif Resmi (Otomatis dari Kalkulator Tarif NKA)</label>
+          <input id="nkaOfferTarif" class="nka-ai-inp" readonly />
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <button type="button" onclick="nkaAiPrintOffer()" style="flex:1;padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(135deg,#c8aa80,#b59261);color:#081224;font-size:12.8px;font-weight:800;cursor:pointer">🖨️ Cetak / Simpan PDF Surat Penawaran Resmi</button>
+          <button type="button" onclick="nkaAiSendWa()" style="flex:1;padding:10px 14px;border-radius:10px;border:none;background:#16a34a;color:#fff;font-size:12.8px;font-weight:800;cursor:pointer">💬 Lanjut Deal via WhatsApp NKA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var voiceOn = true;
+
+  var ASAL_LIST = [
+    { id: 'tangerang', label: 'Tangerang / Cikande / Jabodetabek', adjSum: 0,      adjJawa: 0 },
+    { id: 'serang',    label: 'Serang / Cilegon / Merak',          adjSum: -200000, adjJawa: 300000 },
+    { id: 'bekasi',    label: 'Bekasi / Karawang / Cikarang',      adjSum: 300000,  adjJawa: -200000 },
+    { id: 'bandung',   label: 'Bandung / Purwakarta',              adjSum: 600000,  adjJawa: -300000 }
+  ];
+
+  // Disinkronkan langsung dari NKA_KALK_PRESETS (Kalkulator Tarif NKA ERP) — CDD Long Box One Way
+  var RUTE_GROUPS = [
+    {
+      group: 'Pulau Sumatera (e-Manifest SUMBA)',
+      items: [
+        { id: 'lampung',   nama: 'Bandar Lampung',        reg: 'sum', km: 250,  base: 5200000,  max: 5800000,  sla: '1–2 Hari' },
+        { id: 'palembang', nama: 'Palembang',             reg: 'sum', km: 545,  base: 6800000,  max: 7500000,  sla: '2–3 Hari' },
+        { id: 'jambi',     nama: 'Jambi',                 reg: 'sum', km: 835,  base: 8000000,  max: 8800000,  sla: '3–4 Hari' },
+        { id: 'bengkulu',  nama: 'Bengkulu',              reg: 'sum', km: 780,  base: 8500000,  max: 9300000,  sla: '3–4 Hari' },
+        { id: 'pekanbaru', nama: 'Pekanbaru',             reg: 'sum', km: 1140, base: 10000000, max: 11000000, sla: '4–5 Hari' },
+        { id: 'padang',    nama: 'Padang',                reg: 'sum', km: 1260, base: 10500000, max: 11500000, sla: '4–5 Hari' },
+        { id: 'medan',     nama: 'Medan',                 reg: 'sum', km: 1850, base: 16500000, max: 18000000, sla: '5–6 Hari' },
+        { id: 'aceh',      nama: 'Banda Aceh',            reg: 'sum', km: 2350, base: 21000000, max: 23000000, sla: '6–8 Hari' }
+      ]
+    },
+    {
+      group: 'Pulau Jawa & Bali',
+      items: [
+        { id: 'bandung_dst', nama: 'Bandung / Cimahi',           reg: 'jawa', km: 160,  base: 2800000,  max: 3300000,  sla: '1 Hari' },
+        { id: 'cirebon',     nama: 'Cirebon / Tegal',            reg: 'jawa', km: 250,  base: 3500000,  max: 4000000,  sla: '1 Hari' },
+        { id: 'semarang',    nama: 'Semarang',                   reg: 'jawa', km: 445,  base: 4500000,  max: 5200000,  sla: '1–2 Hari' },
+        { id: 'jogja',       nama: 'Solo / Yogyakarta',          reg: 'jawa', km: 560,  base: 5300000,  max: 6000000,  sla: '1–2 Hari' },
+        { id: 'surabaya',    nama: 'Surabaya / Sidoarjo / Gresik', reg: 'jawa', km: 785, base: 6800000, max: 7500000,  sla: '2 Hari' },
+        { id: 'malang',      nama: 'Malang / Pasuruan',          reg: 'jawa', km: 860,  base: 7500000,  max: 8200000,  sla: '2–3 Hari' },
+        { id: 'bali',        nama: 'Denpasar / Bali',            reg: 'jawa', km: 1200, base: 11500000, max: 12800000, sla: '3–4 Hari' }
+      ]
+    }
+  ];
+
+  var RUTE_BY_ID = {};
+  RUTE_GROUPS.forEach(function(g){
+    g.items.forEach(function(it){ RUTE_BY_ID[it.id] = it; });
+  });
+
+  function fmtRp(n) {
+    return 'Rp ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function populateDropdowns() {
+    var asalHtml = ASAL_LIST.map(function(a){
+      return '<option value="' + a.id + '">' + a.label + '</option>';
+    }).join('');
+    var tujuanHtml = RUTE_GROUPS.map(function(g){
+      return '<optgroup label="' + g.group + '">' + g.items.map(function(it){
+        return '<option value="' + it.id + '">' + it.nama + ' (~' + it.km + ' km • Est. ' + it.sla + ')</option>';
+      }).join('') + '</optgroup>';
+    }).join('');
+    ['nkaCalcAsal', 'nkaOfferAsal'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = asalHtml;
+    });
+    ['nkaCalcTujuan', 'nkaOfferTujuan'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = tujuanHtml;
+    });
+  }
+
+  function getActiveTarif() {
+    var asalId = (document.getElementById('nkaCalcAsal') || {}).value || 'tangerang';
+    var tujId = (document.getElementById('nkaCalcTujuan') || {}).value || 'lampung';
+    var asalObj = ASAL_LIST.find(function(a){ return a.id === asalId; }) || ASAL_LIST[0];
+    var tujObj = RUTE_BY_ID[tujId] || RUTE_BY_ID.lampung;
+    var adj = (tujObj.reg === 'sum') ? asalObj.adjSum : asalObj.adjJawa;
+    var minH = Math.max(2200000, tujObj.base + adj);
+    var maxH = Math.max(minH + 500000, tujObj.max + adj);
+    return {
+      asal: asalObj.label,
+      tujuan: tujObj.nama,
+      km: tujObj.km,
+      sla: tujObj.sla,
+      harga: fmtRp(minH) + ' – ' + fmtRp(maxH)
+    };
+  }
+
+  function setSpeaking(flag) {
+    var w = document.getElementById('nkaAiWave');
+    if (w) w.className = 'nka-ai-wave' + (flag ? ' speaking' : '');
+  }
+
+  function speakId(text) {
+    var box = document.getElementById('nkaAiSpeechBox');
+    if (box) box.innerHTML = text;
+    if (!voiceOn || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var plain = String(text).replace(/<[^>]+>/g, '');
+      var u = new SpeechSynthesisUtterance(plain);
+      u.lang = 'id-ID';
+      u.rate = 1.02;
+      var voices = window.speechSynthesis.getVoices() || [];
+      var idVoice = voices.find(function(v){ return /id[-_]?ID/i.test(v.lang); });
+      if (idVoice) u.voice = idVoice;
+      u.onstart = function(){ setSpeaking(true); };
+      u.onend = function(){ setSpeaking(false); };
+      u.onerror = function(){ setSpeaking(false); };
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  window.nkaAiSyncRoute = function(source) {
+    var cA = document.getElementById('nkaCalcAsal'), cT = document.getElementById('nkaCalcTujuan');
+    var oA = document.getElementById('nkaOfferAsal'), oT = document.getElementById('nkaOfferTujuan');
+    if (source === 'offer' && oA && oT && cA && cT) {
+      cA.value = oA.value;
+      cT.value = oT.value;
+    } else if (cA && cT && oA && oT) {
+      oA.value = cA.value;
+      oT.value = cT.value;
+    }
+    nkaAiCalcTarif(false);
+  };
+
+  window.nkaAiOpen = function() {
+    var bg = document.getElementById('nkaAiModalBg');
+    if (bg) bg.classList.add('open');
+    nkaAiCalcTarif(false);
+    speakId('Halo! Saya <strong>Nadia</strong>, asisten virtual <strong>PT Nazwa Kanyaah Abadi</strong>. Mau cek tarif CDD Long Box ke Sumatera, Jawa, dan Bali atau langsung cetak Surat Penawaran Resmi?');
+  };
+
+  window.nkaAiClose = function() {
+    var bg = document.getElementById('nkaAiModalBg');
+    if (bg) bg.classList.remove('open');
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    setSpeaking(false);
+  };
+
+  window.nkaAiToggleVoice = function() {
+    voiceOn = !voiceOn;
+    var b = document.getElementById('nkaAiMuteBtn');
+    if (b) b.textContent = voiceOn ? '🔊 Suara ON' : '🔇 Suara OFF';
+    if (!voiceOn && 'speechSynthesis' in window) { window.speechSynthesis.cancel(); setSpeaking(false); }
+  };
+
+  window.nkaAiTab = function(n) {
+    [1,2,3].forEach(function(i){
+      var p = document.getElementById('nkaAiPane' + i);
+      var t = document.getElementById('nkaTabBtn' + i);
+      if (p) p.style.display = (i === n) ? 'block' : 'none';
+      if (t) t.className = 'nka-ai-tab' + (i === n ? ' active' : '');
+    });
+    nkaAiCalcTarif(false);
+  };
+
+  window.nkaAiFaq = function(key) {
+    var ans = {
+      armada: 'Kami mengoperasikan armada <strong>CDD Long Box Isuzu ELF NMR81U milik sendiri</strong> dengan dimensi boks 5,5 hingga 5,7 meter, volume sekitar 22 sampai 24 kubik, kapasitas aman maksimal <strong>4 hingga 5 ton</strong> sesuai standar KIR dan e-Manifest SUMBA, boks besi kedap hujan, serta dilengkapi GPS tracking.',
+      sumba:  'Seluruh armada dan pengemudi <strong>PT Nazwa Kanyaah Abadi</strong> telah terdaftar resmi di sistem <strong>e-Manifest SUMBA Kementerian Perhubungan RI</strong>, sehingga pengiriman Anda legal, aman, dan terverifikasi.',
+      rute:   'Kami melayani pengiriman Full Truck Load ke <strong>seluruh Sumatera</strong> (Lampung, Palembang, Jambi, Bengkulu, Pekanbaru, Padang, Medan, hingga Banda Aceh) serta <strong>Jawa dan Bali</strong> (Bandung, Cirebon, Semarang, Solo, Jogja, Surabaya, Malang, hingga Denpasar).',
+      track:  'Customer dapat melacak posisi pengiriman dan mengunduh PDF e-Manifest SUMBA kapan saja melalui portal <strong>app.nazwakanyaahabadi.com/track</strong> cukup dengan memasukkan nomor resi.'
+    };
+    speakId(ans[key] || ans.armada);
+  };
+
+  window.nkaAiCalcTarif = function(doSpeak) {
+    var info = getActiveTarif();
+    var hEl = document.getElementById('nkaCalcHarga');
+    var dEl = document.getElementById('nkaCalcDetail');
+    if (hEl) hEl.textContent = info.harga;
+    if (dEl) dEl.textContent = 'Jarak ±' + info.km + ' km • Estimasi ' + info.sla + ' • FTL 1 Truk CDD Long Box (±22–24 CBM / Maks. 4–5 Ton sesuai JBB KIR) • Resmi e-Manifest SUMBA & GPS.';
+    var tIn = document.getElementById('nkaOfferTarif');
+    if (tIn) tIn.value = info.harga + ' (FTL CDD Long Box, Est. ' + info.sla + ')';
+    if (doSpeak) speakId('Estimasi tarif pengiriman CDD Long Box dari <strong>' + info.asal + '</strong> ke <strong>' + info.tujuan + '</strong> adalah <strong>' + info.harga + '</strong> dengan estimasi waktu ' + info.sla + '.');
+  };
+
+  window.nkaAiPrintOffer = function() {
+    var info = getActiveTarif();
+    var pt = (document.getElementById('nkaOfferPt').value || 'Bapak/Ibu Pimpinan / Purchasing').trim();
+    var wa = (document.getElementById('nkaOfferWa').value || '-').trim();
+    var rute = info.asal + ' \u2192 ' + info.tujuan + ' (\u00b1' + info.km + ' km)';
+    var tarif = info.harga + ' (FTL CDD Long Box, Est. ' + info.sla + ')';
+    var tgl = new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+    var noSurat = 'PEN/' + new Date().getFullYear() + '/' + String(Math.floor(100 + Math.random()*899)) + '/NKA-EXT';
+    var kopUrl = new URL('assets/kop-resmi-nka.png', window.location.href).href;
+    var logoUrl = new URL('assets/logo-nka.png', window.location.href).href;
+
+    var esc = function(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+    var w = window.open('', '_blank', 'width=900,height=960');
+    if (!w) { alert('Izinkan pop-up browser untuk membuka Surat Penawaran PDF.'); return; }
+
+    var htmlDoc = '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">'
+      + '<title>Surat Penawaran — PT Nazwa Kanyaah Abadi</title>'
+      + '<style>'
+      + '@page{size:A4 portrait;margin:0}'
+      + '*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+      + 'html,body{margin:0;padding:0;background:#e2e8f0;font-family:"Plus Jakarta Sans",Arial,Helvetica,sans-serif;color:#111827}'
+      + '.sheet{width:210mm;min-height:297mm;margin:0 auto;background:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:10mm 14mm 10mm 14mm}'
+      + '@media print{html,body{background:#ffffff}.sheet{width:100%;min-height:297mm;margin:0;padding:10mm 14mm 10mm 14mm}}'
+      + '.kop{position:relative;width:100%;height:132px;overflow:hidden;margin-bottom:10px}'
+      + '.kop-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:1}'
+      + '.kop-inner{position:relative;z-index:2;height:112px;margin-top:10px;padding:0 135px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;color:#fff}'
+      + '.meta{display:flex;justify-content:space-between;font-size:11.5px;color:#334155;margin:6px 2px 14px 2px;padding-bottom:8px;border-bottom:1.5px solid #e2e8f0}'
+      + '.title{text-align:center;font-family:Georgia,serif;font-size:16.5px;font-weight:800;color:#102a52;letter-spacing:.6px;text-decoration:underline;margin:6px 0 16px 0}'
+      + '.body{font-size:12.5px;line-height:1.62;color:#111827}'
+      + 'table.rate{width:100%;border-collapse:collapse;margin:14px 0 16px 0;font-size:12px}'
+      + 'table.rate th{background:#102a52;color:#ffffff;text-align:left;padding:9px 10px;border:1px solid #102a52;font-weight:700}'
+      + 'table.rate td{padding:9px 10px;border:1px solid #cbd5e1;vertical-align:top;color:#111827}'
+      + '.note{background:#f8fafc;border-left:3.5px solid #c8aa80;padding:10px 12px;font-size:11.5px;line-height:1.55;color:#334155;margin-top:8px}'
+      + '.sig-wrap{display:flex;justify-content:flex-end;margin-top:28px}'
+      + '.sig{width:230px;font-size:12.5px;line-height:1.55}'
+      + '.footer{margin-top:18px;width:100%}'
+      + '.footer-line{height:4px;background:linear-gradient(90deg,#102a52 0%,#102a52 68%,#c8aa80 68%,#ea580c 100%);margin-bottom:2px}'
+      + '.footer-bar{background:#102a52;color:#e2e8f0;text-align:center;padding:9px 10px;font-size:9px;letter-spacing:.2px}'
+      + '</style></head><body>'
+      + '<div class="sheet">'
+      + '<div>'
+      + '<div class="kop">'
+      + '<img class="kop-bg" src="' + kopUrl + '" alt="" />'
+      + '<div class="kop-inner">'
+      + '<div style="display:flex;align-items:center;gap:14px;min-width:0;flex:1">'
+      + '<img src="' + logoUrl + '" style="height:60px;width:auto;max-width:88px;object-fit:contain;flex-shrink:0" alt="Logo NKA" />'
+      + '<div style="min-width:0;flex:1">'
+      + '<div style="font-size:16.5px;font-weight:800;color:#c8aa80;letter-spacing:.6px;line-height:1.2">PT NAZWA KANYAAH ABADI</div>'
+      + '<div style="font-size:8.6px;color:#e2e8f0;line-height:1.38;margin-top:3px">Puri Harmoni Cisoka 2, Blok C1 No 12 RT 003 RW 012, Kelurahan Cempaka, Kecamatan Cisoka, Kabupaten Tangerang, Kode Pos 15730</div>'
+      + '<div style="font-size:8.2px;color:#e2e8f0;line-height:1.35;margin-top:3px;white-space:nowrap">&#128222; +62 877-2196-6662 &nbsp;|&nbsp; &#9993; marketing@nazwakanyaahabadi.com &nbsp;|&nbsp; &#127760; www.nazwakanyaahabadi.com</div>'
+      + '</div></div>'
+      + '<div style="font-size:13px;font-weight:800;color:#c8aa80;letter-spacing:1.4px;text-align:right;line-height:1.2;flex-shrink:0">PENAWARAN<br>RESMI</div>'
+      + '</div></div>'
+      + '<div class="meta"><span>Nomor: <strong style="color:#102a52">' + esc(noSurat) + '</strong></span><span>Tangerang, <strong style="color:#102a52">' + esc(tgl) + '</strong></span></div>'
+      + '<div class="title">SURAT PENAWARAN TARIF EKSPEDISI</div>'
+      + '<div class="body">'
+      + '<p style="margin:0 0 12px 0">Kepada Yth.<br><strong>' + esc(pt) + '</strong>' + (wa !== '-' ? ('<br><span style="color:#475569;font-size:11.5px">WhatsApp / Kontak: ' + esc(wa) + '</span>') : '') + '</p>'
+      + '<p style="margin:0 0 10px 0">Dengan hormat,<br>Bersama ini <strong>PT Nazwa Kanyaah Abadi (NKA Ekspedisi)</strong> mengajukan penawaran jasa angkutan barang <em>Full Truck Load</em> (FTL) menggunakan armada <strong>CDD Long Box (Isuzu ELF NMR81U)</strong> milik sendiri yang telah terdaftar resmi di sistem <strong>e-Manifest SUMBA Kementerian Perhubungan RI</strong> dan dilengkapi GPS tracking online:</p>'
+      + '<table class="rate"><thead><tr><th style="width:36%">Rute Pengiriman</th><th style="width:30%">Spesifikasi Armada</th><th style="width:34%">Estimasi Tarif FTL</th></tr></thead>'
+      + '<tbody><tr><td><strong>' + esc(rute) + '</strong></td><td>CDD Long Box (Isuzu ELF NMR81U)<br><span style="font-size:11px;color:#475569">Dimensi 5,5–5,7m • ±22–24 CBM<br>Kapasitas aman maks. 4–5 Ton (JBB KIR 8.250 kg)</span></td><td><strong style="color:#102a52;font-size:13px">' + esc(info.harga) + '</strong><br><span style="font-size:11px;color:#475569">Estimasi waktu tempuh: ' + esc(info.sla) + '</span></td></tr></tbody></table>'
+      + '<div class="note"><strong>Ketentuan &amp; Layanan:</strong><br>'
+      + '1. Harga di atas merupakan estimasi awal dan dapat disesuaikan berdasarkan jenis muatan, titik muat/bongkar spesifik, serta kebutuhan bongkar muat.<br>'
+      + '2. Seluruh pengiriman dilengkapi verifikasi resmi <strong>e-Manifest SUMBA Kemenhub RI</strong> &amp; pemantauan posisi GPS.<br>'
+      + '3. Pelacakan resi dan unduh bukti POD / e-Manifest tersedia 24 jam di <strong>app.nazwakanyaahabadi.com/track</strong>.</div>'
+      + '<p style="margin:12px 0 0 0">Demikian surat penawaran ini kami sampaikan. Atas perhatian dan kepercayaan Bapak/Ibu, kami ucapkan terima kasih.</p>'
+      + '<div class="sig-wrap"><div class="sig">Hormat kami,<br><strong style="color:#102a52">PT NAZWA KANYAAH ABADI</strong><br><br><br><strong style="text-decoration:underline;color:#102a52">Nabila Nazwa</strong><br><span style="color:#475569">Direktur Utama</span><br><span style="font-size:11px;color:#475569">WA Marketing: +62 877-2196-6662</span></div></div>'
+      + '</div></div>'
+      + '<div class="footer"><div class="footer-line"></div><div class="footer-bar">Terima kasih atas kepercayaan &amp; kerja sama Anda &nbsp;&bull;&nbsp; <strong style="color:#fff">PT NAZWA KANYAAH ABADI</strong> &nbsp;&bull;&nbsp; Hotline/WA: +62 877-2196-6662 &nbsp;&bull;&nbsp; &#127760; www.nazwakanyaahabadi.com</div></div>'
+      + '</div>'
+      + '<script>window.onload=function(){setTimeout(function(){window.print();},450);};<\/script></body></html>';
+
+    w.document.write(htmlDoc);
+    w.document.close();
+    speakId('Surat Penawaran Resmi rute <strong>' + info.asal + ' ke ' + info.tujuan + '</strong> sudah dibuka dan siap dicetak atau disimpan sebagai PDF!');
+  };
+
+  window.nkaAiSendWa = function() {
+    var info = getActiveTarif();
+    var pt = (document.getElementById('nkaOfferPt').value || '-').trim();
+    var msg = 'Halo Tim Marketing PT Nazwa Kanyaah Abadi,\nSaya baru mengecek tarif lewat Asisten Virtual Nadia di website:\n\n• Perusahaan: ' + pt + '\n• Rute: ' + info.asal + ' -> ' + info.tujuan + ' (±' + info.km + ' km)\n• Estimasi Tarif: ' + info.harga + ' (CDD Long Box, Est. ' + info.sla + ')\n\nMohon dibantu konfirmasi jadwal armada.';
+    window.open('https://wa.me/6287721966662?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  };
+
+  populateDropdowns();
+  nkaAiCalcTarif(false);
+})();
+</script>
+<!-- NKA_AVATAR_AI_END -->
+
+</body>
+</html>
