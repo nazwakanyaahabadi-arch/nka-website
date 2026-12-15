@@ -3,3 +3,11 @@ compatibility_date = "2026-12-15"
 
 [assets]
 directory = "NKA_WEB_PRO_V3"
+
+[[routes]]
+pattern = "www.nazwakanyaahabadi.com"
+custom_domain = true
+
+[[routes]]
+pattern = "nazwakanyaahabadi.com"
+custom_domain = true
